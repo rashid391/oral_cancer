@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Oral Cancer Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f7fa;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: #2E86C1;
+        }
+        img {
+            width: 300px;
+            margin: 10px;
+        }
+        .result {
+            font-size: 20px;
+            color: green;
+        }
+        button {
+            padding: 10px 20px;
+            background: #2ECC71;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>🧠 Oral Cancer Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2 class="result">Prediction: {{ prediction }}</h2>
+        <h3>Confidence: {{ confidence }}%</h3>
+
+        <h3>Uploaded Image</h3>
+        <img src="{{ image }}">
+
+        <h3>Confidence Graph</h3>
+        <img src="{{ graph }}">
+
+        <h3>Grad-CAM</h3>
+        <img src="{{ cam }}">
+    {% endif %}
+</div>
+</body>
+</html>
